@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Service - Outdoor Adventure</title>
+
+    <!-- google-font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Favicon -->
+    <link rel="icon" href="./Assets/favicon.webp" type="image/png" />
+
+    <!-- bootstrap-icon -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.13.1/font/bootstrap-icons.min.css"
+      integrity="sha512-t7Few9xlddEmgd3oKZQahkNI4dS6l80+eGEzFQiqtyVYdvcSG2D3Iub77R20BdotfRPA9caaRkg1tyaJiPmO0g=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <!-- Tailwind-CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- css -->
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <!-- Loader -->
+    <div
+      id="loader"
+      class="fixed inset-0 bg-white flex flex-col items-center justify-center z-50"
+    >
+      <div class="relative w-20 h-20 mx-auto mb-6">
+        <div class="absolute inset-0 flex items-center justify-center spinner">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+            <rect stroke-width="15" width="30" height="30" x="25" y="85">
+              <animate
+                attributeName="opacity"
+                calcMode="spline"
+                dur="2.5"
+                values="1;0;1;"
+                keySplines=".5 0 .5 1;.5 0 .5 1"
+                repeatCount="indefinite"
+                begin="-.4"
+              ></animate>
+            </rect>
+            <rect stroke-width="15" width="30" height="30" x="85" y="85">
+              <animate
+                attributeName="opacity"
+                calcMode="spline"
+                dur="2.5"
+                values="1;0;1;"
+                keySplines=".5 0 .5 1;.5 0 .5 1"
+                repeatCount="indefinite"
+                begin="-.2"
+              ></animate>
+            </rect>
+            <rect stroke-width="15" width="30" height="30" x="145" y="85">
+              <animate
+                attributeName="opacity"
+                calcMode="spline"
+                dur="2.5"
+                values="1;0;1;"
+                keySplines=".5 0 .5 1;.5 0 .5 1"
+                repeatCount="indefinite"
+                begin="0"
+              ></animate>
+            </rect>
+          </svg>
+        </div>
+      </div>
+      <h2 class="text-xl font-semibold text-gray-800">Loading Page...</h2>
+      <p class="mt-2 text-gray-500">
+        Please wait while we prepare your content.
+      </p>
+    </div>
+    <!-- header -->
+    <header
+      class="relative [background-image:url('./Assets/service_page/services-bg.webp')] h-[60vh]"
+    >
+      <!-- Gradient overlay -->
+      <div class="absolute inset-0 bg-black/50"></div>
+      <div class="max-w-7xl mx-auto lg:py-4 py-1 px-3">
+        <!-- nav-bar -->
+        <nav class="flex justify-between items-center relative z-40 lg:pt-3">
+          <!-- Logo -->
+          <div class="logo cursor-pointer">
+            <a href="#" class="cursor-pointer">
+              <img
+                src="./Assets/white-logo.webp"
+                alt="logo"
+                class="h-8"
+                width="150"
+                height="50"
+              />
+            </a>
+          </div>
+
+          <!-- Hamburger Icon (mobile only) -->
+          <div class="lg:hidden flex items-center justify-center py-[25px]">
+            <button
+              id="menu-btn"
+              class="flex flex-col w-10 h-10 rounded-md focus:outline-none hamburger gap-1 cursor-pointer justify-center items-center"
+              aria-label="Toggle menu"
+            >
+              <span
+                class="block h-0.5 w-5 bg-white rounded transition-transform duration-300"
+              ></span>
+              <span
+                class="block h-0.5 w-5 bg-white rounded transition-opacity duration-300"
+              ></span>
+              <span
+                class="block h-0.5 w-5 bg-white rounded transition-transform duration-300"
+              ></span>
+            </button>
+          </div>
+
+          <!-- Desktop Menu (visible lg and above) -->
+          <div id="menu-desktop" class="hidden lg:block">
+            <ul class="flex flex-row gap-9 items-center">
+              <li>
+                <a
+                  href="/index.html"
+                  onclick="return showLoader(event, 'index.html')"
+                  class="hover:underline"
+                  >Home</a
+                >
+              </li>
+              <li>
+                <a
+                  href="/about.html"
+                  onclick="return showLoader(event, 'about.html')"
+                  class="hover:underline"
+                  >About</a
+                >
+              </li>
+              <li>
+                <a href="/service.html" class="text-gray-300 underline"
+                  >Service</a
+                >
+              </li>
+              <li>
+                <a
+                  href="/project.html"
+                  onclick="return showLoader(event, 'project.html')"
+                  class="hover:underline"
+                  >Projects</a
+                >
+              </li>
+              <li>
+                <a
+                  href="/contact.html"
+                  onclick="return showLoader(event, 'contact.html')"
+                  class="hover:underline"
+                  >Contact</a
+                >
+              </li>
+              <li>
+                <a href="#" class="button" aria-label="Take Action"
+                  >Take Action</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- Mobile Menu (visible below lg) -->
+          <div id="menu-mobile" class="hidden lg:hidden">
+            <ul class="flex flex-col w-full">
+              <a
+                href="/index.html"
+                onclick="return showLoader(event, 'index.html')"
+              >
+                <li class="py-3 px-6 hover:bg-gray-300">Home</li>
+              </a>
+              <a
+                href="/about.html"
+                onclick="return showLoader(event, 'about.html')"
+              >
+                <li class="py-3 px-6 hover:bg-gray-300">About</li>
+              </a>
+              <a href="/service.html">
+                <li class="py-3 px-6 hover:bg-gray-300 text-gray-500">
+                  Service
+                </li>
+              </a>
+              <a
+                href="/project.html"
+                onclick="return showLoader(event, 'project.html')"
+              >
+                <li class="py-3 px-6 hover:bg-gray-300">Projects</li>
+              </a>
+              <a
+                href="/contact.html"
+                onclick="return showLoader(event, 'contact.html')"
+              >
+                <li class="py-3 px-6 hover:bg-gray-300">Contact</li>
+              </a>
+              <li class="py-3 px-6 hidden lg:block">
+                <a
+                  href="#"
+                  class="button inline-flex items-center gap-2"
+                  aria-label="Take Action"
+                  >Take Action</a
+                >
+              </li>
+            </ul>
+          </div>
+        </nav>
+
+        <!-- hero-content -->
+        <div
+          class="absolute inset-0 flex flex-col items-center justify-center h-full gap-2 px-1 z-10"
+        >
+          <h2 class="text-4xl md:text-6xl font-bold mb-6 text-center">
+            Services
+          </h2>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="adventure">
+        <div class="max-w-7xl mx-auto px-5 py-20">
+          <div class="text-center mb-15">
+            <h2 class="md:text-4xl text-2xl font-bold mb-6">
+              It's Time to Start Your Adventures
+            </h2>
+            <p class="w-40 h-0.5 line mb-6 mx-auto"></p>
+            <p class="text-lg max-w-3xl mx-auto text-gray-500 mb-6">
+              Click edit button to change this text. Lorem ipsum dolor sit amet,
+              consectetur adipiscing elit. Ut elit tellus, luctus ullamcorpe
+              pulvinar.
+            </p>
+          </div>
+          <div class="grid md:grid-cols-2 grid-cols-1 gap-6">
+            <div class="mb-4">
+              <div class="max-w-120 h-auto mx-auto mb-8">
+                <img
+                  src="./Assets/service_page/service-1.webp"
+                  alt="Hiking"
+                  class="w-full h-full rounded-lg border-b-8 border-r-8 border-[#eaeaea]"
+                  width="600"
+                  height="400"
+                />
+              </div>
+              <div class="text-center">
+                <h6 class="text-lg font-bold mb-2">Backpacking Trips</h6>
+                <p class="max-w-md mx-auto leading-7 text-gray-600 mb-3">
+                  Fuerat aestu carentem habentia spectent tonitrua mutastis
+                  locavit liberioris inistra possedit.
+                </p>
+              </div>
+            </div>
+            <div class="mb-4">
+              <div class="max-w-120 h-auto mx-auto mb-8">
+                <img
+                  src="./Assets/service_page/services-2.webp"
+                  alt="Hiking"
+                  class="w-full h-full rounded-lg border-b-8 border-r-8 border-[#eaeaea]"
+                  width="600"
+                  height="400"
+                />
+              </div>
+              <div class="text-center">
+                <h6 class="text-lg font-bold mb-2">Family Hiking Trips</h6>
+                <p class="max-w-md mx-auto leading-7 text-gray-600 mb-3">
+                  Fuerat aestu carentem habentia spectent tonitrua mutastis
+                  locavit liberioris inistra possedit.
+                </p>
+              </div>
+            </div>
+            <div class="mb-4">
+              <div class="max-w-120 h-auto mx-auto mb-8">
+                <img
+                  src="./Assets/service_page/services-3.webp"
+                  alt="Hiking"
+                  class="w-full h-full rounded-lg border-b-8 border-r-8 border-[#eaeaea]"
+                  width="600"
+                  height="400"
+                />
+              </div>
+              <div class="text-center">
+                <h6 class="text-lg font-bold mb-2">Water Sports</h6>
+                <p class="max-w-md mx-auto leading-7 text-gray-600 mb-3">
+                  Fuerat aestu carentem habentia spectent tonitrua mutastis
+                  locavit liberioris inistra possedit.
+                </p>
+              </div>
+            </div>
+            <div class="mb-4">
+              <div class="max-w-120 h-auto mx-auto mb-8">
+                <img
+                  src="./Assets/service_page/service-4.webp"
+                  alt="Hiking"
+                  class="w-full h-full rounded-lg border-b-8 border-r-8 border-[#eaeaea]"
+                  width="600"
+                  height="400"
+                />
+              </div>
+              <div class="text-center">
+                <h6 class="text-lg font-bold mb-2">Winter Sports</h6>
+                <p class="max-w-md mx-auto leading-7 text-gray-600 mb-3">
+                  Fuerat aestu carentem habentia spectent tonitrua mutastis
+                  locavit liberioris inistra possedit.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 pt-30">
+            <div>
+              <div class="lg:max-w-lg">
+                <h5 class="text-2xl font-bold mb-4">Why Outdoor Adventure</h5>
+                <p class="w-15 h-1 line mb-4"></p>
+                <p class="leading-7 mb-4">
+                  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut
+                  elit tellus, luctus nec ullamcorper mattis, pulvinar dapibus
+                  leo.
+                </p>
+                <div class="leading-7 mb-4">
+                  <p class="mb-2 flex items-center gap-3 justify-start">
+                    <span class="w-4 h-[2.5px] line"></span>
+                    <span>Experience: Locavit liberioris possedit</span>
+                  </p>
+                  <p class="mb-2 flex items-center gap-3 justify-start">
+                    <span class="w-4 h-[2.5px] line"></span>
+                    <span>Reputation: Diremit mundi mare undae</span>
+                  </p>
+                  <p class="mb-2 flex items-center gap-3 justify-start">
+                    <span class="w-4 h-[2.5px] line"></span>
+                    <span>Guide Experience: Spectent tonitrua mutastis</span>
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="lg:max-w-lg">
+                <h5 class="text-2xl font-bold mb-4">What You Get</h5>
+                <p class="w-15 h-1 line mb-4"></p>
+                <p class="leading-7 mb-4">
+                  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut
+                  elit tellus, luctus nec ullamcorper mattis, pulvinar dapibus
+                  leo.
+                </p>
+                <div class="leading-7 mb-4">
+                  <p class="mb-2 flex items-center gap-3 justify-start">
+                    <span class="w-4 h-[2.5px] line"></span>
+                    <span> Private Hike: Locavit liberioris possedit</span>
+                  </p>
+                  <p class="mb-2 flex items-center gap-3 justify-start">
+                    <span class="w-4 h-[2.5px] line"></span>
+                    <span>Transportation: Diremit mundi mare undae</span>
+                  </p>
+                  <p class="mb-2 flex items-center gap-3 justify-start">
+                    <span class="w-4 h-[2.5px] line"></span>
+                    <span>Great Facilities: Spectent tonitrua mutastis</span>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- footer -->
+
+    <footer>
+      <div class="max-w-7xl mx-auto px-5 py-15">
+        <address class="not-italic mb-6 text-center">
+          123 Fifth Avenue, NY 10160, New York, USA | Phone: 800-123-456 |
+          Email: contact@example.com
+        </address>
+
+        <div class="text-center">Copyright © 2025 Outdoor Adventure</div>
+      </div>
+    </footer>
+
+    <!-- script -->
+    <script src="./app.js" defer></script>
+  </body>
+</html>

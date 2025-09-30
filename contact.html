@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contacts - Outdoor Adventure</title>
+
+    <!-- google-font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Favicon -->
+    <link rel="icon" href="./Assets/favicon.webp" type="image/png" />
+
+    <!-- bootstrap-icon -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.13.1/font/bootstrap-icons.min.css"
+      integrity="sha512-t7Few9xlddEmgd3oKZQahkNI4dS6l80+eGEzFQiqtyVYdvcSG2D3Iub77R20BdotfRPA9caaRkg1tyaJiPmO0g=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <!-- Tailwind-CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- css -->
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <!-- Loader -->
+    <div
+      id="loader"
+      class="fixed inset-0 bg-white flex flex-col items-center justify-center z-50"
+    >
+      <div class="relative w-20 h-20 mx-auto mb-6">
+        <div class="absolute inset-0 flex items-center justify-center spinner">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+            <rect stroke-width="15" width="30" height="30" x="25" y="85">
+              <animate
+                attributeName="opacity"
+                calcMode="spline"
+                dur="2.5"
+                values="1;0;1;"
+                keySplines=".5 0 .5 1;.5 0 .5 1"
+                repeatCount="indefinite"
+                begin="-.4"
+              ></animate>
+            </rect>
+            <rect stroke-width="15" width="30" height="30" x="85" y="85">
+              <animate
+                attributeName="opacity"
+                calcMode="spline"
+                dur="2.5"
+                values="1;0;1;"
+                keySplines=".5 0 .5 1;.5 0 .5 1"
+                repeatCount="indefinite"
+                begin="-.2"
+              ></animate>
+            </rect>
+            <rect stroke-width="15" width="30" height="30" x="145" y="85">
+              <animate
+                attributeName="opacity"
+                calcMode="spline"
+                dur="2.5"
+                values="1;0;1;"
+                keySplines=".5 0 .5 1;.5 0 .5 1"
+                repeatCount="indefinite"
+                begin="0"
+              ></animate>
+            </rect>
+          </svg>
+        </div>
+      </div>
+      <h2 class="text-xl font-semibold text-gray-800">Loading Page...</h2>
+      <p class="mt-2 text-gray-500">
+        Please wait while we prepare your content.
+      </p>
+    </div>
+    <!-- header -->
+    <header
+      class="relative [background-image:url('./Assets/contact_page/contact-bg.webp')] h-[60vh]"
+    >
+      <!-- Gradient overlay -->
+      <div class="absolute inset-0 bg-black/50"></div>
+      <div class="max-w-7xl mx-auto lg:py-4 py-1 px-3">
+        <!-- nav-bar -->
+        <nav class="flex justify-between items-center relative z-40 lg:pt-3">
+          <!-- Logo -->
+          <div class="logo cursor-pointer">
+            <a href="#" class="cursor-pointer">
+              <img
+                src="./Assets/white-logo.webp"
+                alt="logo"
+                class="h-8"
+                width="150"
+                height="50"
+              />
+            </a>
+          </div>
+
+          <!-- Hamburger Icon (mobile only) -->
+          <div class="lg:hidden flex items-center justify-center py-[25px]">
+            <button
+              id="menu-btn"
+              class="flex flex-col w-10 h-10 rounded-md focus:outline-none hamburger gap-1 cursor-pointer justify-center items-center"
+              aria-label="Toggle menu"
+            >
+              <span
+                class="block h-0.5 w-5 bg-white rounded transition-transform duration-300"
+              ></span>
+              <span
+                class="block h-0.5 w-5 bg-white rounded transition-opacity duration-300"
+              ></span>
+              <span
+                class="block h-0.5 w-5 bg-white rounded transition-transform duration-300"
+              ></span>
+            </button>
+          </div>
+
+          <!-- Desktop Menu (visible lg and above) -->
+          <div id="menu-desktop" class="hidden lg:block">
+            <ul class="flex flex-row gap-9 items-center">
+              <li>
+                <a
+                  href="/index.html"
+                  class="hover:underline"
+                  onclick="return showLoader(event, 'index.html')"
+                  >Home</a
+                >
+              </li>
+              <li>
+                <a
+                  href="/about.html"
+                  class="hover:underline"
+                  onclick="return showLoader(event, 'about.html')"
+                  >About</a
+                >
+              </li>
+              <li>
+                <a
+                  href="/service.html"
+                  class="hover:underline"
+                  onclick="return showLoader(event, 'service.html')"
+                  >Service</a
+                >
+              </li>
+              <li>
+                <a
+                  href="/project.html"
+                  class="hover:underline"
+                  onclick="return showLoader(event, 'project.html')"
+                  >Projects</a
+                >
+              </li>
+              <li>
+                <a href="/contact.html" class="text-gray-300 underline"
+                  >Contact</a
+                >
+              </li>
+              <li>
+                <a href="#" class="button" aria-label="Take Action"
+                  >Take Action</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- Mobile Menu (visible below lg) -->
+          <div id="menu-mobile" class="hidden lg:hidden">
+            <ul class="flex flex-col w-full">
+              <a
+                href="/index.html"
+                onclick="return showLoader(event, 'index.html')"
+              >
+                <li class="py-3 px-6 hover:bg-gray-300">Home</li>
+              </a>
+              <a
+                href="/about.html"
+                onclick="return showLoader(event, 'about.html')"
+              >
+                <li class="py-3 px-6 hover:bg-gray-300">About</li>
+              </a>
+              <a
+                href="/service.html"
+                onclick="return showLoader(event, 'service.html')"
+              >
+                <li class="py-3 px-6 hover:bg-gray-300">Service</li>
+              </a>
+              <a
+                href="/project.html"
+                onclick="return showLoader(event, 'project.html')"
+              >
+                <li class="py-3 px-6 hover:bg-gray-300">Projects</li>
+              </a>
+              <a href="/contact.html">
+                <li class="py-3 px-6 hover:bg-gray-300 text-gray-500">
+                  Contact
+                </li>
+              </a>
+              <li class="py-3 px-6 hidden lg:block">
+                <a
+                  href="#"
+                  class="button inline-flex items-center gap-2"
+                  aria-label="Take Action"
+                  >Take Action</a
+                >
+              </li>
+            </ul>
+          </div>
+        </nav>
+
+        <!-- hero-content -->
+        <div
+          class="absolute inset-0 flex flex-col items-center justify-center h-full gap-2 px-1 z-10"
+        >
+          <h2 class="text-4xl md:text-6xl font-bold mb-6 text-center">
+            Contact Us
+          </h2>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="contact">
+        <div class="max-w-7xl mx-auto px-5 py-20">
+          <div class="grid lg:grid-cols-2 gap-5">
+            <div class="lg:px-10">
+              <h2 class="md:text-4xl text-2xl font-bold mb-6">
+                We're Ready, Let's Talk.
+              </h2>
+              <div class="flex flex-col gap-5">
+                <input type="text" placeholder="Your Name" class="p-3" />
+                <input type="email" placeholder="Email Address" class="p-3" />
+                <textarea placeholder="Message" class="p-3"></textarea>
+              </div>
+              <button class="button mt-6">Send Message</button>
+            </div>
+            <div class="lg:px-10">
+              <h2 class="md:text-4xl text-2xl font-bold mb-6">Contact Info</h2>
+              <div>
+                <div class="text-lg">
+                  <p class="font-bold mb-1">Address​</p>
+                  <p class="mb-3">123 Fifth Avenue, NY 10160, New York, USA</p>
+                </div>
+                <div class="text-lg">
+                  <p class="font-bold mb-1">Email Us</p>
+                  <p class="mb-3">contact@example.com</p>
+                </div>
+                <div class="text-lg">
+                  <p class="font-bold mb-1">Call Us</p>
+                  <p class="mb-3">800-123-456</p>
+                </div>
+                <div class="text-lg">
+                  <p class="font-bold mb-2">Follow Us</p>
+                  <p class="mb-3 flex flex-row gap-5">
+                    <span class="icon-circle"
+                      ><i class="bi bi-facebook"></i
+                    ></span>
+                    <span class="icon-circle"
+                      ><i class="bi bi-twitter"></i
+                    ></span>
+                    <span class="icon-circle"
+                      ><i class="bi bi-youtube"></i
+                    ></span>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- footer -->
+
+    <footer>
+      <div class="max-w-7xl mx-auto px-5 py-15">
+        <address class="not-italic mb-6 text-center">
+          123 Fifth Avenue, NY 10160, New York, USA | Phone: 800-123-456 |
+          Email: contact@example.com
+        </address>
+
+        <div class="text-center">Copyright © 2025 Outdoor Adventure</div>
+      </div>
+    </footer>
+
+    <!-- script -->
+    <script src="./app.js" defer></script>
+  </body>
+</html>
